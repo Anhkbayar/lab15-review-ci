@@ -86,4 +86,39 @@ class CalculatorTest {
                 assertThrows(IllegalArgumentException.class, () -> calc.divide(10, 0));
         assertEquals("0-д хуваах боломжгүй", ex.getMessage());
     }
+
+    @Test
+    @DisplayName("divide: хуваагдагч 0")
+    void divideZeroDividend() {
+        assertEquals(0, calc.divide(0, 5));
+    }
+
+    @Test
+    @DisplayName("divide: int-ийн хил утгууд (MAX_VALUE, MIN_VALUE)")
+    void divideIntBoundaries() {
+        assertEquals(Integer.MAX_VALUE, calc.divide(Integer.MAX_VALUE, 1));
+        assertEquals(-Integer.MAX_VALUE, calc.divide(Integer.MAX_VALUE, -1));
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, 1));
+        assertEquals(1, calc.divide(Integer.MIN_VALUE, Integer.MIN_VALUE));
+    }
+
+    @Test
+    @DisplayName("divide: MIN_VALUE / -1 халихад ArithmeticException")
+    void divideMinValueByMinusOneThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.divide(Integer.MIN_VALUE, -1));
+    }
+
+    @Test
+    @DisplayName("multiply: int-ийн хил дээрх үр дүн халихгүй")
+    void multiplyAtIntBoundary() {
+        assertEquals(Integer.MAX_VALUE, calc.multiply(Integer.MAX_VALUE, 1));
+        assertEquals(Integer.MIN_VALUE, calc.multiply(Integer.MIN_VALUE, 1));
+    }
+
+    @Test
+    @DisplayName("multiply: халихад ArithmeticException")
+    void multiplyOverflowThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.multiply(50000, 50000));
+        assertThrows(ArithmeticException.class, () -> calc.multiply(Integer.MIN_VALUE, -1));
+    }
 }
