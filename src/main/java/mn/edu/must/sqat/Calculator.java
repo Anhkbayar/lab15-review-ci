@@ -3,8 +3,9 @@ package mn.edu.must.sqat;
 /**
  * Лаб 15 — Энгийн тооны машин.
  *
- * <p>Эхлэлийн код: add, subtract бэлэн байгаа.
- * PR #1-ээр multiply, divide-ыг тесттэй нь хамт нэмнэ.</p>
+ * <p>add, subtract, multiply, divide үйлдлүүдтэй. multiply, divide нь
+ * {@code int}-ийн мужаас хэтэрвэл чимээгүй халихын оронд
+ * {@link ArithmeticException} шиднэ.</p>
  */
 public final class Calculator {
 
@@ -18,8 +19,30 @@ public final class Calculator {
         return a - b;
     }
 
-    // TODO (PR #1): multiply(int a, int b) нэмэх
+    /**
+     * Хоёр тооны үржвэр.
+     *
+     * @throws ArithmeticException үр дүн {@code int}-ийн мужаас хэтэрвэл
+     *     (жишээ нь multiply(50000, 50000))
+     */
+    public int multiply(int a, int b) {
+        return Math.multiplyExact(a, b);
+    }
 
-    // TODO (PR #1): divide(int a, int b) нэмэх
-    //   - b == 0 үед IllegalArgumentException("0-д хуваах боломжгүй") шидэх
+    /**
+     * Бүхэл тооны хуваалт: үр дүн 0 руу таслагдана (жишээ нь divide(-7, 2) == -3).
+     *
+     * @throws IllegalArgumentException b == 0 үед
+     * @throws ArithmeticException divide(Integer.MIN_VALUE, -1) үед, учир нь
+     *     үр дүн 2147483648 нь {@code int}-д багтахгүй
+     */
+    public int divide(int a, int b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("0-д хуваах боломжгүй");
+        }
+        if (a == Integer.MIN_VALUE && b == -1) {
+            throw new ArithmeticException("integer overflow");
+        }
+        return a / b;
+    }
 }
