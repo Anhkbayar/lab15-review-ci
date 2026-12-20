@@ -4,7 +4,7 @@ F.CSA313 Программ хангамжийн чанарын баталгаа �
 
 - **Оюутан:** Z.Ankhbayar — **код:** B232270029 — GitHub: [@Anhkbayar](https://github.com/Anhkbayar)
 - **Хамтрагч / review хийсэн:**
-  - [@khebe](https://github.com/khebe) — GitHub PR #1, #2-ийн review
+  - Г.Хэнмэдэх [@khebe](https://github.com/khebe) — GitHub PR #1, #2-ийн review
   - Т. Амармэнд — [@Nonsense727](https://github.com/Nonsense727) — GitHub PR #3-ын review
 
 ### Орчин (`results/versions.txt`)
